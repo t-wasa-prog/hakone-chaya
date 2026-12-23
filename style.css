@@ -1,0 +1,18 @@
+/* 夕暮れの場面が主役。文字と操作は紙と墨の二色だけ */
+:root{color-scheme:dark;--sumi:#14110f;--kami:#f0e4cc;--hi:#e9a24a}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html,body{height:100%}
+body{margin:0;background:var(--sumi);color:var(--kami);font:500 16px/1.5 "Zen Old Mincho","Hiragino Mincho ProN",serif;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+#stage{position:relative;overflow:hidden;background:linear-gradient(#1b2740,#6d5a68 55%,#2a211d)}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;visibility:hidden;outline-offset:-4px}.ready #view{visibility:visible}#view:active{cursor:grabbing}
+h1{position:absolute;left:clamp(16px,3vw,36px);top:clamp(14px,2.6vw,30px);margin:0;font-size:clamp(24px,2.8vw,36px);line-height:1.2;font-weight:700;text-shadow:0 1px 14px #0009;pointer-events:none}
+#wait{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(300px,70%);text-align:center;font-size:19px}#wait p{margin:0 0 12px}#wait i{display:block;height:3px;background:#f0e4cc40}#wait b{display:block;height:100%;width:0;background:var(--hi)}
+footer{display:flex;align-items:center;gap:10px 22px;padding:10px 56px 12px clamp(16px,3vw,36px)}
+#views{display:flex;gap:6px}
+button{font:inherit;font-weight:700;color:inherit;min-height:44px;padding:0 14px;border:1px solid #7a6a55;border-radius:2px;background:none;cursor:pointer;white-space:nowrap}
+button:hover{background:#3a3028}button[aria-pressed=true]{background:var(--kami);color:var(--sumi);border-color:var(--kami)}:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+label{flex:1 1 200px;display:grid;grid-template-columns:auto 1fr;column-gap:12px}output{text-align:right;font-weight:700;white-space:nowrap}
+input{grid-column:1/-1;width:100%;height:24px;margin:0;appearance:none;background:none;cursor:pointer}
+input::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,#9dbbd6,#eb9b58 36%,#59527f 62%,#1c2747)}input::-moz-range-track{height:4px;background:linear-gradient(90deg,#9dbbd6,#eb9b58 36%,#59527f 62%,#1c2747)}
+input::-webkit-slider-thumb{appearance:none;width:14px;height:24px;margin-top:-10px;background:var(--kami);border-radius:2px}input::-moz-range-thumb{width:14px;height:24px;background:var(--kami);border:0;border-radius:2px}
+@media(max-width:860px){footer{flex-wrap:wrap;padding:8px 12px 10px;gap:8px 12px}#views{flex:1 1 100%}#views button{flex:1;padding:0 4px}}
+@media(max-width:440px){button{font-size:15px}}

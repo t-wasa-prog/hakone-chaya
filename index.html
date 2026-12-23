@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>箱根の茶屋</title>
+<meta name="description" content="雨上がりの箱根の茶屋を、Blenderで作って自由に見回せる写実の3D。茅葺き屋根、縁台、行灯と提灯、濡れた石畳、紅葉。午後から夜まで光が移り変わる。Realistic 3D teahouse on the old Hakone road, Edo Japan, baked in Blender Cycles.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+</head>
+<body>
+<main id="stage">
+  <canvas id="view" tabindex="0" aria-label="箱根の茶屋の立体模型。ドラッグで見回し、ホイールで近づき、矢印キーで動く"></canvas>
+  <h1>箱根の茶屋</h1>
+  <div id="wait" role="status"><p id="waitp">茶屋へ向かっています…</p><i><b id="waitb"></b></i></div>
+</main>
+<footer>
+  <div id="views" role="group" aria-label="立つ場所"></div>
+  <label for="time"><span>時刻</span><output id="timeo"></output><input id="time" type="range" min="0" max="1" step="0.002" value="0.5"></label>
+  <button id="tour" aria-pressed="false">ひとめぐり</button>
+</footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>
