@@ -30,6 +30,15 @@ in vec2 vl; uniform sampler2D l0, l1, l2;
 #endif
 uniform sampler2D map, nmap, map2, nmap2, refl; uniform samplerCube env; uniform float rough, metal, clipZ, wet; uniform vec2 res; uniform int kind;
 float D(float nh, float a){ a *= a; float d = nh*nh*(a-1.)+1.; return a/(3.1416*d*d); }
+#ifndef PLANT
+// 看板娘が落とす影: 足元の接地, 夕日の影(光の側から描いた形), 提灯の影
+uniform vec4 girlP; uniform sampler2D girlSun;
+float capsule(vec3 p, vec3 l){ vec3 a = girlP.xyz+vec3(0.,0.,.12), d = l-p; float best = 1.; for (int i=0;i<3;i++){ vec3 c = a+vec3(0.,0.,.32+.44*float(i)); float t = clamp(dot(c-p,d)/dot(d,d),0.,1.), r = i==2?.13:.15; vec3 q = p+d*t-c; q.z *= .62; best = min(best,mix(1.,smoothstep(r*.55,r*(1.25+1.2*t),length(q)),smoothstep(.0,.08,t))); } return best; }
+vec3 girlShade(vec3 p, vec3 n){ vec3 k = vec3(1.), r = p-girlP.xyz; float d2 = dot(r.xy,r.xy); if (d2>12.) return k;
+  float low = exp(-max(r.z,0.)*7.); vec2 e = r.xy/vec2(.27,.22); float wide = 1.-.68*exp(-dot(e,e))*low; vec2 f = vec2(abs(r.x)-.044,r.y+.018)/vec2(.050,.105); float foot = 1.-.88*exp(-pow(dot(f,f),1.6))*low; k *= wide*foot;
+  float a = dot(r,sunD); if (a<.12&&sunT.r>0.){ vec3 u = normalize(cross(vec3(0.,0.,1.),sunD)), v = cross(sunD,u); vec2 q = vec2(dot(r,u)/1.1+.5,(dot(r,v)+.45)/2.2); if (q.x>.0&&q.x<1.&&q.y>0.&&q.y<1.) k.g *= 1.-.96*textureLod(girlSun,q,clamp(1.2+log2(1.+max(-a,0.)*2.2),0.,5.)).r*smoothstep(.12,.02,a); }
+  float e0 = LP[0].w/(dot(LP[0].xyz-p,LP[0].xyz-p)+.05), all = .0; for (int i=0;i<5;i++) all += LP[i].w/(dot(LP[i].xyz-p,LP[i].xyz-p)+.05)*(i<3?1.:.35); k.b *= 1.-.9*(1.-capsule(p,LP[0].xyz))*e0/all; return k; }
+#endif
 void main(){ if (P.z<clipZ) discard; vec3 V = normalize(eye-P), n = normalize(N), n0; vec3 al = C.rgb*C.rgb*2.; float r = rough, gap = 0.;
 #ifdef PLANT
   if (dot(n,V)<0.) n = -n; n0 = n;
@@ -57,6 +66,9 @@ void main(){ if (P.z<clipZ) discard; vec3 V = normalize(eye-P), n = normalize(N)
 #endif
 #endif
   L = L*L*vec3(E[0],E[1],E[2]); if (kind==5&&P.z>4.6) L *= .22;   // 細い枝は焼き付けの目より細いので控えめに
+#ifndef PLANT
+  if (girlP.w>.5) L *= girlShade(P,n0);
+#endif
   // 濡れ: 石の低い所と目地に水がたまる
   float w = 0.;
 #ifdef WET

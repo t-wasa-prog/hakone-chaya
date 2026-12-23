@@ -9,11 +9,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700&display=swap">
 <link rel="stylesheet" href="style.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/","@pixiv/three-vrm":"https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.7.0/lib/three-vrm.module.js"}}</script>
 </head>
 <body>
 <main id="stage">
-  <canvas id="view" tabindex="0" aria-label="箱根の茶屋の立体模型。ドラッグで見回し、ホイールで近づき、矢印キーで動く"></canvas>
+  <canvas id="view" tabindex="0" aria-label="箱根の茶屋の立体模型。ドラッグで見回し、ホイールで近づき、矢印キーで動く。押すと看板娘が手を振る"></canvas>
   <h1>箱根の茶屋</h1>
   <div id="wait" role="status"><p id="waitp">茶屋へ向かっています…</p><i><b id="waitb"></b></i></div>
 </main>
